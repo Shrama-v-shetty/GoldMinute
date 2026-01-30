@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MindMates | Extra Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ---------------- Reset ---------------- */
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(circle at top right, #5fffd6 0%, transparent 40%),
+        radial-gradient(circle at bottom left, #4cc790 0%, transparent 45%),
+        linear-gradient(135deg, #063f44, #0f766e);
+      color: #064e3b;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      margin: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .logo { display: flex; align-items: center; gap: 8px; }
+    .brand-icon { width: 80px; height: 80px; object-fit: contain; }
+    .brand-name { font-size: 25px; font-weight: 700; color: #ffffff; }
+
+    /* Card */
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card h3 { margin-bottom: 15px; color: #064e3b; text-align: center; }
+
+    .input-group { margin-bottom: 12px; }
+    .input-group label { font-size: 13px; color: #065f46; display: block; margin-bottom: 4px; }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #a7f3d0;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 6px;
+    }
+
+    #relationshipOther { display: none; }
+
+    .confirm-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #34ffd2);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+
+    .confirm-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .confirm-btn:hover:enabled { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+
+    /* Inline consent checkbox fix */
+    .consent-inline label {
+      display: flex;
+      align-items: center;
+      gap: 8px; /* space between checkbox and text */
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .consent-inline input[type="checkbox"] {
+      margin: 0; /* remove default spacing */
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="logo">
+    <img src="img3.png" class="brand-icon">
+    <span class="brand-name">MindMates</span>
+  </div>
+</header>
+
+<!-- Extra Details Card -->
+<section class="card">
+  <h3>📝 Emergency Contact Details</h3>
+
+  <!-- Relationship -->
+  <div class="input-group">
+    <label>Relationship</label>
+    <select id="relationship">
+      <option value="">Select</option>
+      <option>Parent</option>
+      <option>Sibling</option>
+      <option>Friend</option>
+      <option>Other</option>
+    </select>
+    <input type="text" id="relationshipOther" placeholder="If Other, specify">
+  </div>
+
+  <!-- Phone Numbers -->
+  <div class="input-group">
+    <label>Phone Number</label>
+    <input type="tel" id="phone1" placeholder="Primary Number">
+    <input type="tel" id="phone2" placeholder="Alternate Number (Optional)">
+  </div>
+
+  <!-- Blood Group -->
+  <div class="input-group">
+    <label>Blood Group</label>
+    <select id="bloodGroup">
+      <option value="">Select</option>
+      <option>A+</option>
+      <option>A-</option>
+      <option>B+</option>
+      <option>B-</option>
+      <option>O+</option>
+      <option>O-</option>
+      <option>AB+</option>
+      <option>AB-</option>
+    </select>
+  </div>
+
+  <!-- Consent Checkbox Inline -->
+  <div class="input-group consent-inline">
+    <label for="consent">
+      <input type="checkbox" id="consent">
+      I have my consent
+    </label>
+  </div>
+
+  <!-- Done Button -->
+  <button id="doneBtn" class="confirm-btn" disabled>Done</button>
+</section>
+
+<script>
+  // Show "Other" input if selected
+  const relationship = document.getElementById("relationship");
+  const relationshipOther = document.getElementById("relationshipOther");
+  relationship.addEventListener("change", () => {
+    relationshipOther.style.display = relationship.value === "Other" ? "block" : "none";
+  });
+
+  // Enable Done button only if checkbox is checked
+  const consentCheckbox = document.getElementById("consent");
+  const doneBtn = document.getElementById("doneBtn");
+  consentCheckbox.addEventListener("change", () => {
+    doneBtn.disabled = !consentCheckbox.checked;
+  });
+</script>
+
+</body>
+</html>
