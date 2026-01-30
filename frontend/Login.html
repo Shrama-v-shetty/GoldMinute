@@ -26,7 +26,7 @@
       justify-content: center;
       align-items: center;
       padding: 10px;
-      background: #f0fdf7; /* Keep original mint green */
+      background: #f0fdf7;
     }
 
     .container {
@@ -146,10 +146,6 @@
       box-shadow: 0 6px 15px rgba(34,197,94,0.4);
     }
 
-    .login-btn:hover {
-      transform: translateY(-1px);
-    }
-
     .anonymous-btn {
       border: 2px solid #34ffd2;
       background: transparent;
@@ -166,23 +162,6 @@
     .signup-text {
       font-size: 10px;
       text-align: center;
-    }
-
-    .forgot-password {
-      text-align: center;
-      margin-top: 2px;
-      margin-bottom: 6px;
-      font-size: 11px;
-    }
-
-    .forgot-password a {
-      color: #047857;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .forgot-password a:hover {
-      text-decoration: underline;
     }
   </style>
 </head>
@@ -208,14 +187,13 @@
         </div>
 
         <div id="loginForm">
-          <!-- Citizen Login Form -->
           <div class="input-group">
             <label>Email</label>
-            <input type="email" id="emailCitizen">
+            <input type="email">
           </div>
           <div class="input-group">
             <label>Password</label>
-            <input type="password" id="passwordCitizen">
+            <input type="password">
           </div>
         </div>
 
@@ -223,7 +201,7 @@
 
         <div class="divider">or</div>
 
-        <button class="anonymous-btn" id="anonBtn">Continue Anonymously</button>
+        <button class="anonymous-btn" onclick="openCitizen()">Continue Anonymously</button>
 
         <p class="signup-text">
           Don't have an account? <a href="signup.html">Sign Up</a>
@@ -234,48 +212,57 @@
   </div>
 
   <script>
-    const citizenBtn = document.getElementById('citizenBtn');
-    const hospitalBtn = document.getElementById('hospitalBtn');
-    const loginTitle = document.getElementById('loginTitle');
-    const loginForm = document.getElementById('loginForm');
+    const citizenBtn = document.getElementById("citizenBtn");
+    const hospitalBtn = document.getElementById("hospitalBtn");
+    const loginTitle = document.getElementById("loginTitle");
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
 
-    citizenBtn.addEventListener('click', () => {
-      citizenBtn.classList.add('active');
-      hospitalBtn.classList.remove('active');
-
+    citizenBtn.onclick = () => {
+      citizenBtn.classList.add("active");
+      hospitalBtn.classList.remove("active");
       loginTitle.innerText = "Welcome Back";
+
       loginForm.innerHTML = `
         <div class="input-group">
           <label>Email</label>
-          <input type="email" id="emailCitizen">
+          <input type="email">
         </div>
         <div class="input-group">
           <label>Password</label>
-          <input type="password" id="passwordCitizen">
+          <input type="password">
         </div>
       `;
-    });
+    };
 
-    hospitalBtn.addEventListener('click', () => {
-      hospitalBtn.classList.add('active');
-      citizenBtn.classList.remove('active');
-
+    hospitalBtn.onclick = () => {
+      hospitalBtn.classList.add("active");
+      citizenBtn.classList.remove("active");
       loginTitle.innerText = "Hospital Login";
+
       loginForm.innerHTML = `
         <div class="input-group">
           <label>Hospital Email</label>
-          <input type="email" id="emailHospital">
+          <input type="email">
         </div>
         <div class="input-group">
           <label>Password</label>
-          <input type="password" id="passwordHospital">
-        </div>
-        <div class="input-group">
-          <label>Hospital ID</label>
-          <input type="text" id="hospitalID">
+          <input type="password">
         </div>
       `;
-    });
+    };
+
+    loginBtn.onclick = () => {
+      if (hospitalBtn.classList.contains("active")) {
+        window.location.href = "hospitalDashboard.html";
+      } else {
+        window.location.href = "citizenDashboard.html";
+      }
+    };
+
+    function openCitizen() {
+      window.location.href = "citizenDashboard.html";
+    }
   </script>
 </body>
 </html>
