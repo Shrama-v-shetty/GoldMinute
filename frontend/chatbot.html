@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindMates – Mental Health Support</title>
+
+<style>
+/* ===== Reset & Fonts ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+  background-color: #f0fdf7;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #10b981;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand-icon {
+  width: 40px;
+  height: 40px;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-left: 10px;
+}
+
+/* ===== Welcome Section ===== */
+.welcome {
+  text-align: center;
+  padding: 60px 20px 30px;
+}
+.welcome h2 {
+  font-size: 2.2rem;
+  color: #145a32;
+  margin-bottom: 10px;
+}
+.welcome p {
+  font-size: 1.1rem;
+  color: #4b5563;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: #ffffff;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+.card h3 {
+  color: #10b981;
+  margin-bottom: 12px;
+}
+
+/* ===== Chat Hint ===== */
+.chat-hint {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 1.1rem;
+  color: #10b981;
+  font-weight: 500;
+}
+
+/* ===== Dialogflow Messenger ===== */
+df-messenger {
+  --df-messenger-bot-message: #10b981;
+  --df-messenger-button-titlebar-color: #10b981;
+  --df-messenger-chat-background-color: #f0fdf7;
+  --df-messenger-font-color: #1f2937;
+  --df-messenger-send-icon: #fff;
+  --df-messenger-user-message: #d1fae5;
+  --df-messenger-font-family: 'Poppins', sans-serif;
+}
+
+/* ===== Responsive ===== */
+@media(max-width: 768px){
+  .welcome h2 { font-size: 1.8rem; }
+  .card { margin: 15px; padding: 20px; }
+  .navbar { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <img src="img3.png" alt="MindMates Logo" class="brand-icon">
+  <span class="brand-name">MindMates</span>
+</header>
+
+<!-- Welcome Section -->
+<section class="welcome">
+  <h2>Your AI Mental Health Companion</h2>
+  <p>Confidential • Supportive • Always Available</p>
+</section>
+
+<!-- About Card -->
+<section class="card">
+  <h3>About MindMates</h3>
+  <p>
+    MindMates provides confidential mental health support using
+    AI-powered conversations. You can talk freely, anytime,
+    without judgment, and receive guidance tailored to you.
+  </p>
+</section>
+
+<!-- Chat Hint -->
+<div class="chat-hint">
+  💬 Click here to chat with our AI counsellor
+</div>
+
+<!-- Dialogflow Messenger -->
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="MindMates"
+  agent-id="6a2eb1d8-4686-4ecc-bedb-855bd051a3ec"
+  language-code="en">
+</df-messenger>
+
+</body>
+</html>
