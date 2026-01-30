@@ -182,11 +182,11 @@
     <h4>Emergency Reporting</h4>
     <p>Quick help</p>
   </div>
-  <div class="action-card green" onclick="openChat()">💬
+  <div class="action-card green" onclick="openGuidance()">💬
     <h4>Guidance Section</h4>
     <p>First aid tips</p>
   </div>
-  <div class="action-card purple" onclick="openVideo()">🎥
+  <div class="action-card purple" onclick="openExtra() ">🎥
     <h4>Extra Details</h4>
     <p></p>
   </div>
@@ -241,7 +241,9 @@
 
 <script>
   /* Modal Functions */
-  function openModal() { document.getElementById("appointmentModal").style.display = "flex"; }
+  function openModal() { window.location.href="emergencyReporting.html"; }
+   function openGuidance() { window.location.href="guidance.html"; }
+   function openExtra() { window.location.href="Extradetails.html"; }
   function closeModal() { document.getElementById("appointmentModal").style.display = "none"; }
 
   /* Session Toggle */
