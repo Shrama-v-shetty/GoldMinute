@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CampusCare Dashboard</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= RESET & BODY ================= */
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(circle at top right, #5fffd6 0%, transparent 40%),
+        radial-gradient(circle at bottom left, #4cc790 0%, transparent 45%),
+        linear-gradient(135deg, #063f44, #0f766e);
+      color: #064e3b;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      margin: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      font-weight: 600;
+      color: #fff;
+    }
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-icon { width: 80px; height: 80px; object-fit: contain; }
+    .brand-name { font-size: 25px; font-weight: 700; color: #ffffff; }
+
+    /* ================= WELCOME ================= */
+    .welcome { text-align: center; margin: 20px 0; color: #d1fae5; }
+    .welcome h2 { font-size: 24px; margin-bottom: 5px; }
+    .welcome p { font-size: 14px; }
+
+    /* ================= CARDS ================= */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 10px;
+      gap: 10px;
+    }
+    .action-card {
+      flex: 1 1 45%;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      color: #0f172a;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: 0.3s;
+    }
+    .action-card h4 { margin: 10px 0 5px 0; }
+    .action-card p { font-size: 12px; color: #065f46; }
+    .action-card:hover { transform: translateY(-5px) scale(1.02); }
+
+    /* Card colors */
+    .action-card.blue { background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-top: 4px solid #7c3aed; }
+    .action-card.green { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-top: 4px solid #10b981; }
+    .action-card.purple { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-top: 4px solid #22c55e; }
+    .action-card.violet { background: linear-gradient(135deg, #e0f2fe, #bae6fd); border-top: 4px solid #7c3aed; }
+
+    /* ================= EMERGENCY & APPOINTMENTS ================= */
+    .card, .emergency {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 15px 20px;
+      margin: 15px 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .card h3, .emergency h3 { margin-bottom: 10px; color: #064e3b; }
+
+    .emergency-info p {
+      background: rgba(34, 197, 94, 0.1);
+      padding: 10px;
+      border-radius: 12px;
+      margin: 8px 0;
+      font-size: 14px;
+      color: #065f46;
+      display: flex;
+      justify-content: space-between;
+    }
+    .emergency-info p strong { color: #064e3b; }
+
+    /* Buttons */
+    .btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn.dark { background: #065f46; color: white; }
+    .btn.dark:hover { background: #047857; }
+
+    /* ================= MODAL ================= */
+    .modal {
+      display: none;
+      position: fixed;
+      top:0; left:0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center; align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 400px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; }
+    .modal-header .close { cursor: pointer; font-size: 22px; }
+    .modal-body label { display: block; margin: 10px 0 5px; font-size: 12px; }
+    .modal-body input, .modal-body select {
+      width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 10px;
+      border: 1px solid #a7f3d0; font-size: 14px; outline: none;
+    }
+
+    /* Session toggle */
+    .session-type { display: flex; margin-bottom: 10px; }
+    .session-type .session {
+      flex: 1; margin-right: 5px; padding: 8px 0;
+      border-radius: 10px; border: 1px solid #a7f3d0; background: #ecfdf5;
+      font-size: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .session-type .session.active { background: linear-gradient(135deg, #34ffd2, #22c55e); color: white; border: none; }
+
+    /* Confirm button */
+    .confirm-btn {
+      width: 100%; margin-top: 10px; padding: 10px; border-radius: 14px;
+      border: none; background: linear-gradient(135deg, #22c55e, #34ffd2);
+      color: white; font-size: 14px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25); transition: all 0.3s ease;
+    }
+    .confirm-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+    .confirm-btn:active { transform: scale(0.98); }
+
+  </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">
+    <img src="img3.png" class="brand-icon">
+    <span class="brand-name">MindMates</span>
+  </div>
+</header>
+
+<!-- ================= WELCOME ================= -->
+<section class="welcome">
+  <h2>Welcome back!</h2>
+  <p>How can we support you today?</p>
+</section>
+
+<!-- ================= QUICK ACTIONS ================= -->
+<section class="actions">
+  <div class="action-card blue" onclick="openModal()">📅
+    <h4>Emergency Reporting</h4>
+    <p>Quick help</p>
+  </div>
+  <div class="action-card green" onclick="openChat()">💬
+    <h4>Guidance Section</h4>
+    <p>First aid tips</p>
+  </div>
+  <div class="action-card purple" onclick="openVideo()">🎥
+    <h4>Extra Details</h4>
+    <p></p>
+  </div>
+  <div class="action-card violet" onclick="openChatbot()">🧠
+    <h4>AI Assistant</h4>
+    <p>24/7 AI assistance</p>
+  </div>
+</section>
+
+<!-- ================= EMERGENCY INFO ================= -->
+<section class="card">
+  <h3>🚨 Emergency Help</h3>
+  <div class="emergency-info">
+    <p><strong>Status:</strong> Ambulance is on the way 🚑</p>
+    <p><strong>Estimated Arrival:</strong> 12 minutes</p>
+    <p><strong>Hospital Assigned:</strong> City Hospital</p>
+  </div>
+</section>
+
+<section class="emergency">
+  <h3>🚨 Emergency Help</h3>
+  <p>If you're in crisis, we're here 24/7</p>
+  <p>Call Ambulance: <a href="tel:108">108</a></p>
+</section>
+
+<!-- ================= APPOINTMENT MODAL ================= -->
+<div id="appointmentModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Book Appointment</h3>
+      <span class="close" onclick="closeModal()">×</span>
+    </div>
+    <div class="modal-body">
+      <label>Select Date</label>
+      <input type="date" id="apptDate">
+      <label>Select Time</label>
+      <select id="apptTime">
+        <option value="">Select Time</option>
+        <option>9:00 AM</option>
+        <option>10:00 AM</option>
+        <option>11:00 AM</option>
+      </select>
+      <label>Session Type</label>
+      <div class="session-type">
+        <button class="session active">Video Call</button>
+        <button class="session">Chat</button>
+      </div>
+      <button class="confirm-btn" onclick="alert('Appointment Confirmed!')">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Modal Functions */
+  function openModal() { document.getElementById("appointmentModal").style.display = "flex"; }
+  function closeModal() { document.getElementById("appointmentModal").style.display = "none"; }
+
+  /* Session Toggle */
+  document.addEventListener("click", e => {
+    if (e.target.classList.contains("session")) {
+      document.querySelectorAll(".session").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+    }
+  });
+
+  /* Navigation */
+  function openChat(){ window.location.href="student_chat.html"; }
+  function openVideo(){ window.open("https://meet.google.com/new", "_blank"); }
+  function openChatbot(){ window.location.href="chatbot.html"; }
+</script>
+
+</body>
+</html>
