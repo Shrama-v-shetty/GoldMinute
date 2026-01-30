@@ -5,7 +5,7 @@ Project Statement ID:CS05TS
 Team Name:MindMates
 College name:St Joseph Engineering College,Vamanjoor Mangalore.
 
-### Problem Statement:
+### Problem Statement :
 
 Road accidents are a major cause of injury and death. In many cases, lives are lost not because medical care is unavailable, but because:
 
