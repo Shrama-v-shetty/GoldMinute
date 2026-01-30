@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emergency Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #f0fdf7; /* soft light green background */
+    padding: 20px;
+  }
+
+  /* ================= LOCATION BUTTON ================= */
+  .location {
+    width: 220px;
+    padding: 12px 20px;
+    background: #10b981; /* green button */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.2s;
+  }
+  .location:hover {
+    background: #059669;
+  }
+
+  /* ================= QUICK FORM ================= */
+  .quick {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px;
+    background: #c6f7de; 
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .quick h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+    color: #047857; /* dark green heading */
+  }
+  .quick p {
+    margin-bottom: 20px;
+    color: #065f46; /* dark green text */
+  }
+
+  /* Section wrapper for each question */
+  .quick .question {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: #f9f9f9; /* light green background */
+    transition: 0.2s;
+  }
+
+  .quick .question label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #065f46; /* dark green label */
+  }
+
+  /* Inputs and selects */
+  .quick input[type="text"],
+  .quick select,
+  .quick input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #10b981;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  /* Radio & checkbox as blocks for better spacing */
+  .quick .options input[type="radio"],
+  .quick .options input[type="checkbox"] {
+    margin-right: 10px;
+  }
+  .quick .options label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+  }
+  .quick .options label:hover {
+    background: #bbf7d0; /* lighter green hover */
+  }
+
+  /* Submit button styling */
+  .quick button.submit {
+    width: 100%;
+    padding: 14px;
+    background: #10b981; /* green submit button */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .quick button.submit:hover {
+    background: #059669; /* darker green on hover */
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOCATION BUTTON ================= -->
+<button class="location">📍 Share Location</button>
+
+<!-- ================= QUICK ACCIDENT ASSESSMENT ================= -->
+<div class="quick">
+  <h2>🚨 Quick Accident Assessment</h2>
+  <p>Please answer quickly to help emergency services</p>
+
+  <!-- 1. Situation -->
+  <div class="question">
+    <label>1. What happened?</label>
+    <div class="options">
+      <label><input type="radio" name="incident"> Road Accident</label>
+      <label><input type="radio" name="incident"> Pedestrian Accident</label>
+      <label><input type="radio" name="incident"> Vehicle Collision</label>
+      <label><input type="radio" name="incident"> Medical Emergency</label>
+    </div>
+  </div>
+
+  <!-- 2. Involvement -->
+  <div class="question">
+    <label>2. You are?</label>
+    <div class="options">
+      <label><input type="radio" name="role"> I am injured</label>
+      <label><input type="radio" name="role"> Witness</label>
+      <label><input type="radio" name="role"> Helping someone</label>
+    </div>
+  </div>
+
+  <!-- 3. Severity -->
+  <div class="question">
+    <label>3. Severity level</label>
+    <select>
+      <option>Critical (unconscious / heavy bleeding)</option>
+      <option>Serious (injured but conscious)</option>
+      <option>Minor injury</option>
+    </select>
+  </div>
+
+  <!-- 4. Unconscious -->
+  <div class="question">
+    <label>4. Is anyone unconscious?</label>
+    <div class="options">
+      <label><input type="radio" name="unconscious"> Yes</label>
+      <label><input type="radio" name="unconscious"> No</label>
+      <label><input type="radio" name="unconscious"> Not sure</label>
+    </div>
+  </div>
+
+  <!-- 5. Number of injured -->
+  <div class="question">
+    <label>5. Number of injured people</label>
+    <select>
+      <option>1</option>
+      <option>2–3</option>
+      <option>More than 3</option>
+    </select>
+  </div>
+
+  <!-- 6. Victim type -->
+  <div class="question">
+    <label>6. Victim type</label>
+    <div class="options">
+      <label><input type="checkbox"> Driver</label>
+      <label><input type="checkbox"> Passenger</label>
+      <label><input type="checkbox"> Pedestrian</label>
+      <label><input type="checkbox"> Cyclist</label>
+    </div>
+  </div>
+
+  <!-- 7. Location -->
+  <div class="question">
+    <label>7. Accident location</label>
+    <input type="text" placeholder="Auto-detected GPS location">
+  </div>
+
+  <!-- 8. Immediate danger -->
+  <div class="question">
+    <label>8. Any immediate danger?</label>
+    <div class="options">
+      <label><input type="checkbox"> Fire</label>
+      <label><input type="checkbox"> Fuel leakage</label>
+      <label><input type="checkbox"> Heavy traffic</label>
+      <label><input type="checkbox"> No immediate danger</label>
+    </div>
+  </div>
+
+  <!-- 9. Upload -->
+  <div class="question">
+    <label>9. Upload photo (optional)</label>
+    <input type="file">
+  </div>
+
+  <!-- 10. Contact -->
+  <div class="question">
+    <label>10. Can we contact you?</label>
+    <div class="options">
+      <label><input type="radio" name="contact"> Yes</label>
+      <label><input type="radio" name="contact"> No</label>
+    </div>
+  </div>
+
+  <button class="submit">🚑 Submit Emergency Report</button>
+</div>
+
+</body>
+</html>
