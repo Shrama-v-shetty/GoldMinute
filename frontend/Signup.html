@@ -2,10 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>MindMates | Sign Up</title>
-
+  <title>GoldMinute | Sign Up</title>
   <link rel="stylesheet" href="style2.css">
-  <script type="module" src="login.js" defer></script>
 </head>
 
 <body>
@@ -14,40 +12,305 @@
     <h2>Create Account</h2>
 
     <div class="role-selection">
-      <button class="role active">Citizen</button>
-      <button class="role">Hospital</button>
+      <button class="role active" id="citizenBtn">Citizen</button>
+      <button class="role" id="hospitalBtn">Hospital</button>
+      <button class="role" id="ambulanceBtn">Ambulance</button>
     </div>
 
-    <div class="input-group">
-      <label>Full Name</label>
-      <input type="text" id="name">
-    </div>
+    <div class="status-message" id="statusMessage"></div>
 
-    <div class="input-group">
-      <label>Email</label>
-      <input type="email" id="email">
-    </div>
+    <form id="signupForm">
+      <div id="formFields"></div>
+      <button class="login-btn" id="signupBtn" type="submit">Create Account</button>
 
-    <div class="input-group">
-      <label>Password</label>
-      <input type="password" id="password">
-    </div>
+      <div class="divider">or</div>
 
-    <div class="input-group">
-      <label>Confirm Password</label>
-      <input type="password" id="confirmPassword">
-    </div>
+      <button class="anonymous-btn" id="anonBtn" type="button">Continue Anonymously</button>
+    </form>
 
-    <button class="login-btn" id="signupBtn">Sign Up</button>
-
-    <div class="divider">or</div>
-
-    <button class="anonymous-btn" id="anonBtn" onclick="openCitizen()">Continue Anonymously</button>
-
-    <p class="signup">
+    <div class="signup">
       Already have an account? <a href="login.html">Login</a>
-    </p>
+    </div>
   </div>
 </div>
+
+<script>
+  let selectedRole = 'citizen';
+
+const citizenBtn = document.getElementById('citizenBtn');
+const hospitalBtn = document.getElementById('hospitalBtn');
+const ambulanceBtn = document.getElementById('ambulanceBtn');
+const signupBtn = document.getElementById('signupBtn');
+const anonBtn = document.getElementById('anonBtn');
+const form = document.getElementById('signupForm');
+const statusMessage = document.getElementById('statusMessage');
+const formFields = document.getElementById('formFields');
+
+const citizenFields = [
+  { id: 'name', label: 'Full Name', type: 'text' },
+  { id: 'email', label: 'Email', type: 'email' },
+  { id: 'password', label: 'Password', type: 'password' },
+  { id: 'confirmPassword', label: 'Confirm Password', type: 'password' }
+];
+const hospitalFields = [
+  { id: 'hospitalName', label: 'Hospital Name', type: 'text' },
+  { id: 'email', label: 'Hospital Email', type: 'email' },
+  { id: 'address', label: 'Hospital Address', type: 'text' },
+
+  { id: 'latitude', label: 'Latitude', type: 'text' },
+  { id: 'longitude', label: 'Longitude', type: 'text' },
+
+  { id: 'contactNumber', label: 'Contact Number', type: 'text' },
+  { id: 'password', label: 'Password', type: 'password' },
+  { id: 'confirmPassword', label: 'Confirm Password', type: 'password' }
+];
+
+const ambulanceFields = [
+  { id: 'driverName', label: 'Driver Name', type: 'text' },
+  { id: 'email', label: 'Driver Email', type: 'email' },
+  { id: 'ambulanceNumber', label: 'Ambulance Number', type: 'text' },
+  { id: 'drivingLicenseNumber', label: 'Driving License Number', type: 'text' },
+ {
+  id: "hospitalId",
+  label: "Associated Hospital",
+  type: "select",
+  options: []
+},
+  { id: 'contactNumber', label: 'Contact Number', type: 'text' },
+  { id: 'password', label: 'Password', type: 'password' },
+  { id: 'confirmPassword', label: 'Confirm Password', type: 'password' }
+];
+
+function setStatus(type, message) {
+  statusMessage.className = `status-message active ${type}`;
+  statusMessage.textContent = message;
+}
+
+function clearStatus() {
+  statusMessage.className = 'status-message';
+  statusMessage.textContent = '';
+}
+
+function renderFieldSet() {
+  const fields = selectedRole === 'hospital'
+      ? hospitalFields
+      : selectedRole === 'ambulance'
+      ? ambulanceFields
+      : citizenFields;
+
+  formFields.innerHTML = fields.map(field => {
+      if(field.type === "select"){
+          return `
+          <div class="input-group">
+              <label for="${field.id}">${field.label}</label>
+              <select id="${field.id}" name="${field.id}">
+                 ${field.options.map(option => `
+<option value="${option.value}">
+    ${option.text}
+</option>
+`).join("")}
+              </select>
+          </div>`;
+      }
+
+      return `
+      <div class="input-group">
+          <label for="${field.id}">${field.label}</label>
+          <input type="${field.type}" id="${field.id}" name="${field.id}">
+      </div>`;
+  }).join('');
+}
+async function loadHospitals() {
+    try {
+        const res = await fetch("http://localhost:5000/api/auth/hospitals");
+        const hospitals = await res.json();
+
+        const hospitalField = ambulanceFields.find(f => f.id === "hospitalId");
+
+        hospitalField.options = hospitals.map(h => ({
+            text: h.hospitalName,
+            value: h._id
+        }));
+
+        if (selectedRole === "ambulance") {
+            renderFieldSet();
+        }
+
+    } catch (err) {
+        console.error("Failed to load hospitals", err);
+    }
+}
+function setRole(role) {
+  selectedRole = role;
+  citizenBtn.classList.toggle('active', role === 'citizen');
+  hospitalBtn.classList.toggle('active', role === 'hospital');
+  ambulanceBtn.classList.toggle('active', role === 'ambulance');
+  renderFieldSet();
+}
+
+function collectFormData() {
+  const payload = {
+    name: '',
+    email: '',
+    password: document.getElementById('password')?.value.trim(),
+    confirmPassword: document.getElementById('confirmPassword')?.value.trim(),
+    role: selectedRole
+  };
+
+  if (selectedRole === 'citizen') {
+    payload.name = document.getElementById('name')?.value.trim();
+    payload.email = document.getElementById('email')?.value.trim();
+  }
+
+else if (selectedRole === 'hospital') {
+
+    const hospitalName = document.getElementById('hospitalName').value.trim();
+
+    payload.name = hospitalName;
+    payload.hospitalName = hospitalName;
+
+    payload.email = document.getElementById('email').value.trim();
+    payload.address = document.getElementById('address').value.trim();
+
+    payload.latitude = document.getElementById('latitude').value.trim();
+    payload.longitude = document.getElementById('longitude').value.trim();
+
+    payload.contactNumber = document.getElementById('contactNumber').value.trim();
+}
+
+  else if (selectedRole === 'ambulance') {
+
+    payload.driverName = document.getElementById('driverName')?.value.trim();
+    payload.name = payload.driverName;
+    payload.email = document.getElementById('email')?.value.trim();
+    payload.ambulanceNumber = document.getElementById('ambulanceNumber')?.value.trim();
+    payload.drivingLicenseNumber = document.getElementById('drivingLicenseNumber')?.value.trim();
+    payload.hospitalId = document.getElementById("hospitalId").value;
+    payload.contactNumber = document.getElementById('contactNumber')?.value.trim();
+  }
+
+  return payload;
+}
+
+function validateForm(payload) {
+
+  if (!payload.password || !payload.confirmPassword) {
+    setStatus('error', 'Please enter and confirm your password.');
+    return false;
+  }
+
+  if (payload.password !== payload.confirmPassword) {
+    setStatus('error', 'Passwords do not match.');
+    return false;
+  }
+
+  if (selectedRole === 'citizen') {
+
+    if (!payload.name || !payload.email) {
+      setStatus('error', 'Please fill in all required fields.');
+      return false;
+    }
+
+  } else if (selectedRole === 'hospital') {
+if (
+      !payload.hospitalName ||
+      !payload.email ||
+      !payload.address ||
+      !payload.latitude ||
+      !payload.longitude ||
+      !payload.contactNumber
+){
+      setStatus('error', 'Please complete all hospital details.');
+      return false;
+    }
+
+  } else if (selectedRole === 'ambulance') {
+
+    if (
+    !payload.driverName ||
+    !payload.email ||
+    !payload.ambulanceNumber ||
+    !payload.drivingLicenseNumber ||
+    !payload.hospitalId ||
+    !payload.contactNumber
+) {
+      setStatus('error', 'Please complete all ambulance details.');
+      return false;
+    }
+
+  }
+
+  return true;
+}
+
+
+function setLoading(isLoading) {
+  signupBtn.disabled = isLoading;
+  signupBtn.innerHTML = isLoading ? '<span class="spinner" aria-hidden="true"></span>Creating account...' : 'Create Account';
+}
+
+[citizenBtn, hospitalBtn, ambulanceBtn].forEach((button) => {
+  button.addEventListener('click', () => setRole(button.id.replace('Btn', '')));
+});
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  clearStatus();
+
+  const payload = collectFormData();
+  if (!validateForm(payload)) return;
+
+  setLoading(true);
+
+  try {
+    const res = await fetch('http://localhost:5000/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      setStatus('error', data.message || 'Registration failed.');
+      setLoading(false);
+      return;
+    }
+
+    setStatus('success', 'Registration successful. Redirecting...');
+    setLoading(false);
+
+    localStorage.setItem('userId', data.user?._id || '');
+    localStorage.setItem('role', selectedRole);
+    localStorage.setItem(
+  'userName',
+  payload.name ||
+  payload.hospitalName ||
+  payload.driverName ||
+  'User'
+);
+
+    if (selectedRole === 'hospital') {
+      window.location.href = 'hospitalDashboard.html';
+    } else if (selectedRole === 'ambulance') {
+      window.location.href = 'AmbulanceDashboard.html';
+    } else {
+      window.location.href = 'citizenDashboard.html';
+    }
+  } catch (error) {
+    console.error(error);
+    setStatus('error', 'Server not responding. Please try again.');
+    setLoading(false);
+  }
+});
+
+anonBtn.addEventListener('click', () => {
+  window.location.href = 'citizenDashboard.html';
+});
+
+setRole("citizen");
+loadHospitals();
+
+</script>
 </body>
 </html>

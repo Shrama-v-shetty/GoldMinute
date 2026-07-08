@@ -3,136 +3,211 @@
 <head>
 <meta charset="UTF-8">
 <title>Emergency Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * {
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-    margin: 0;
-    padding: 0;
-  }
+    /* ================= RESET & VARIABLES ================= */
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+    
+    :root {
+      --brand-dark: #06402B;
+      --brand-primary: #059669;
+      --brand-hover: #047857;
+      --bg-start: #06402B;
+      --bg-end: #4d8f73;
+      --error-red: #ef4444;
+      --glass-white: rgba(255, 255, 255, 0.95);
+    }
 
-  body {
-    background: #f0fdf7; /* soft light green background */
-    padding: 20px;
-  }
+    body {
+      background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      color: var(--brand-dark);
+      min-height: 100vh;
+      padding: 20px;
+    }
 
-  /* ================= LOCATION BUTTON ================= */
-  .location {
-    width: 220px;
-    padding: 12px 20px;
-    background: #10b981; /* green button */
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-bottom: 20px;
-    transition: 0.2s;
-  }
-  .location:hover {
-    background: #059669;
-  }
+    /* ================= LOCATION BUTTON ================= */
+    .location {
+      width: 100%;
+      max-width: 600px;
+      display: block;
+      margin: 0 auto 20px auto;
+      padding: 16px;
+      background: var(--brand-primary);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .location:hover { background: var(--brand-hover); transform: translateY(-2px); }
 
-  /* ================= QUICK FORM ================= */
-  .quick {
-    width: 100%;
-    max-width: 100%;
-    padding: 30px;
-    background: #c6f7de; 
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
-    text-align: left;
-  }
+    #status, #address { 
+      text-align: center;
+      color: white; 
+      font-size: 13px; 
+      margin-top: -10px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    #address a { color: #6ee7b7; font-weight: 700; text-decoration: none; border-bottom: 1px solid; }
 
-  .quick h2 {
-    font-size: 26px;
-    margin-bottom: 10px;
-    color: #047857; /* dark green heading */
-  }
-  .quick p {
-    margin-bottom: 20px;
-    color: #065f46; /* dark green text */
-  }
+    /* ================= QUICK ASSESSMENT CARD ================= */
+    .quick { 
+      width: 100%; 
+      max-width: 600px; 
+      padding: 25px; 
+      background: var(--glass-white); 
+      border-radius: 28px; 
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+      margin: 0 auto 40px auto; 
+      text-align: left;
+    }
 
-  /* Section wrapper for each question */
-  .quick .question {
-    margin-bottom: 20px;
-    padding: 15px;
-    border-radius: 12px;
-    background-color: #f9f9f9; /* light green background */
-    transition: 0.2s;
-  }
+    .quick h2 { font-size: 22px; margin-bottom: 8px; color: var(--brand-dark); font-weight: 800; }
+    .quick p { margin-bottom: 25px; color: #64748b; font-size: 14px; line-height: 1.4; }
 
-  .quick .question label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #065f46; /* dark green label */
-  }
+    .quick .question { 
+      margin-bottom: 20px; 
+      padding: 18px; 
+      border-radius: 20px; 
+      background-color: #f8fafc; 
+      border: 1px solid #e2e8f0;
+    }
 
-  /* Inputs and selects */
-  .quick input[type="text"],
-  .quick select,
-  .quick input[type="file"] {
-    width: 100%;
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #10b981;
-    font-size: 16px;
-    margin-bottom: 10px;
-  }
+    .quick .question label { display: block; font-weight: 700; margin-bottom: 12px; color: var(--brand-dark); font-size: 14px; }
 
-  /* Radio & checkbox as blocks for better spacing */
-  .quick .options input[type="radio"],
-  .quick .options input[type="checkbox"] {
-    margin-right: 10px;
-  }
-  .quick .options label {
-    display: flex;
-    align-items: center;
-    margin-bottom: 8px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 5px 10px;
-    border-radius: 8px;
-    transition: 0.2s;
-  }
-  .quick .options label:hover {
-    background: #bbf7d0; /* lighter green hover */
-  }
+    /* Inputs, Selects & Files */
+    .quick input[type="text"], .quick select, .quick input[type="file"] { 
+      width: 100%; 
+      padding: 12px; 
+      border-radius: 12px; 
+      border: 1.5px solid #d1d5db; 
+      font-size: 14px; 
+      outline: none;
+      background: white;
+      margin-bottom: 0; /* Reset original margin */
+    }
 
-  /* Submit button styling */
-  .quick button.submit {
-    width: 100%;
-    padding: 14px;
-    background: #10b981; /* green submit button */
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-  .quick button.submit:hover {
-    background: #059669; /* darker green on hover */
-  }
+    /* Options Styling */
+    .quick .options label { 
+      display: flex; 
+      align-items: center; 
+      margin-bottom: 10px; 
+      font-weight: 500; 
+      cursor: pointer; 
+      padding: 12px; 
+      border-radius: 12px; 
+      background: white;
+      border: 1px solid #e5e7eb;
+      transition: 0.2s;
+      font-size: 14px;
+      color: var(--brand-dark);
+    }
+    .quick .options label:hover { background: #f0fdf4; border-color: var(--brand-primary); }
+    .quick .options input[type="radio"], .quick .options input[type="checkbox"] { 
+        margin-right: 12px; 
+        transform: scale(1.2); 
+        accent-color: var(--brand-primary); 
+    }
+
+    .detail-fields {
+      display: none;
+      margin-top: 10px;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .detail-fields.active {
+      display: flex;
+    }
+
+    /* ================= SUBMIT BUTTON ================= */
+    .quick button.submit { 
+      width: 100%; 
+      padding: 18px; 
+      background: var(--error-red); 
+      color: #fff; 
+      border: none; 
+      border-radius: 20px; 
+      font-size: 18px; 
+      font-weight: 800; 
+      cursor: pointer; 
+      transition: 0.3s; 
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+      margin-top: 10px;
+    }
+    .quick button.submit:hover { background: #dc2626; transform: translateY(-3px); box-shadow: 0 12px 25px rgba(239, 68, 68, 0.4); }
+
+    .qr-choice {
+      margin-bottom: 20px;
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+      border: 1px solid #bbf7d0;
+    }
+
+    .qr-choice h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--brand-dark);
+    }
+
+    .qr-choice p {
+      margin-bottom: 12px;
+      color: #475569;
+      font-size: 13px;
+    }
+
+    .qr-choice .choice-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .qr-choice button {
+      flex: 1;
+      min-width: 140px;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--brand-primary);
+      color: white;
+    }
+
+    .qr-choice button.secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    #scanResult{
+    margin-top:20px;
+    padding:15px;
+    background:#f8fafc;
+    border-radius:15px;
+    display:none;
+}
+
+#qrLink{
+    color:#059669;
+    word-break:break-all;
+    font-weight:bold;
+}
 </style>
 </head>
 <body>
 
-<!-- ================= LOCATION BUTTON ================= -->
-<button class="location">📍 Share Location</button>
+<button class="location" id="shareLocationBtn" onclick="shareLocation()">📍 Share Location</button>
+<p id="status"></p>
+<p id="address"></p>
 
-<!-- ================= QUICK ACCIDENT ASSESSMENT ================= -->
 <div class="quick">
   <h2>🚨 Quick Accident Assessment</h2>
   <p>Please answer quickly to help emergency services</p>
 
-  <!-- 1. Situation -->
   <div class="question">
     <label>1. What happened?</label>
     <div class="options">
@@ -143,7 +218,6 @@
     </div>
   </div>
 
-  <!-- 2. Involvement -->
   <div class="question">
     <label>2. You are?</label>
     <div class="options">
@@ -153,7 +227,6 @@
     </div>
   </div>
 
-  <!-- 3. Severity -->
   <div class="question">
     <label>3. Severity level</label>
     <select>
@@ -163,7 +236,6 @@
     </select>
   </div>
 
-  <!-- 4. Unconscious -->
   <div class="question">
     <label>4. Is anyone unconscious?</label>
     <div class="options">
@@ -173,7 +245,6 @@
     </div>
   </div>
 
-  <!-- 5. Number of injured -->
   <div class="question">
     <label>5. Number of injured people</label>
     <select>
@@ -183,8 +254,7 @@
     </select>
   </div>
 
-  <!-- 6. Victim type -->
-  <div class="question">
+  <div class="question" id="victimTypeSection">
     <label>6. Victim type</label>
     <div class="options">
       <label><input type="checkbox"> Driver</label>
@@ -194,13 +264,11 @@
     </div>
   </div>
 
-  <!-- 7. Location -->
   <div class="question">
     <label>7. Accident location</label>
     <input type="text" placeholder="Auto-detected GPS location">
   </div>
 
-  <!-- 8. Immediate danger -->
   <div class="question">
     <label>8. Any immediate danger?</label>
     <div class="options">
@@ -211,23 +279,174 @@
     </div>
   </div>
 
-  <!-- 9. Upload -->
   <div class="question">
     <label>9. Upload photo (optional)</label>
     <input type="file">
   </div>
 
-  <!-- 10. Contact -->
   <div class="question">
-    <label>10. Can we contact you?</label>
+    <label>10. Do you like to give your details?</label>
     <div class="options">
-      <label><input type="radio" name="contact"> Yes</label>
-      <label><input type="radio" name="contact"> No</label>
+      <label><input type="radio" name="shareDetails" value="yes"> Yes</label>
+      <label><input type="radio" name="shareDetails" value="no"> No</label>
+    </div>
+    <div class="detail-fields" id="detailFields">
+      <label>Full Name</label>
+      <input type="text" id="contactName" placeholder="Enter your full name">
+      <label>Phone Number</label>
+      <input type="text" id="contactPhone" placeholder="Enter your phone number">
     </div>
   </div>
+<div class="qr-choice">
+    <h3>Report Emergency</h3>
+    <p>Was the victim carrying a GoldMinute QR?</p>
 
-  <button class="submit">🚑 Submit Emergency Report</button>
+    <div class="choice-row">
+        <button type="button" id="scanQrBtn">📷 Scan QR</button>
+
+        <button type="button" class="secondary" id="continueWithoutQrBtn">
+            Continue Without QR
+        </button>
+    </div>
+
+    <div id="reader" style="width:350px;margin:20px auto;display:none;"></div>
+
+    <div id="scanResult" style="display:none;">
+        <h4>Scanned QR:</h4>
+        <a id="qrLink" href="#" target="_blank"></a>
+
+        <br><br>
+
+        <button id="openProfileBtn" type="button">
+            Open Emergency Profile
+        </button>
+    </div>
 </div>
+
+<!-- Submit button should be here -->
+<button class="submit" id="submitReport">
+    🚑 Submit Emergency Report
+</button>
+
+</div> <!-- closes .quick -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+function shareLocation() {
+    const status = document.getElementById("status");
+    const address = document.getElementById("address");
+    if (!navigator.geolocation) { status.textContent = "Geolocation not supported"; return; }
+    status.textContent = "Locating…";
+    navigator.geolocation.getCurrentPosition((pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        status.textContent = "Location found!";
+        address.innerHTML = `Latitude: ${lat} <br>Longitude: ${lng} <br><a href="https://www.google.com/maps?q=${lat},${lng}" target="_blank">View on Google Maps</a>`;
+        document.querySelector('input[placeholder="Auto-detected GPS location"]').value = `${lat}, ${lng}`;
+    }, (err) => { status.textContent = "Unable to fetch location"; });
+}
+
+document.querySelectorAll('input[name="shareDetails"]').forEach((radio) => {
+    radio.addEventListener('change', function () {
+        const detailFields = document.getElementById('detailFields');
+        detailFields.classList.toggle('active', this.value === 'yes');
+    });
+});
+
+document.getElementById("submitReport").addEventListener("click", async function(e){
+    e.preventDefault();
+    const qrMedicalReport = document.getElementById("qrLink").href || "";
+    const shareDetails = document.querySelector('input[name="shareDetails"]:checked')?.value;
+    const name = shareDetails === 'yes' ? (document.getElementById('contactName').value.trim() || 'Anonymous') : 'Anonymous';
+    const phone = shareDetails === 'yes' ? (document.getElementById('contactPhone').value.trim() || 'Not provided') : 'Not provided';
+    const incident = document.querySelector('input[name="incident"]:checked')?.parentElement.textContent.trim() || "Unknown";
+    const role = document.querySelector('input[name="role"]:checked')?.parentElement.textContent.trim() || "Unknown";
+    const severity = document.querySelectorAll('select')[0].value;
+    const unconscious = document.querySelector('input[name="unconscious"]:checked')?.parentElement.textContent.trim() || "Unknown";
+    const numberInjured = document.querySelectorAll('select')[1].value;
+   const victimTypes = Array.from(
+    document.querySelectorAll('#victimTypeSection input[type="checkbox"]:checked')
+).map(cb => cb.parentElement.textContent.trim());
+    const immediateDanger = Array.from(document.querySelectorAll('div.question:nth-child(8) input[type="checkbox"]:checked')).map(cb => cb.parentElement.textContent.trim());
+    const locationInput = document.querySelector('input[placeholder="Auto-detected GPS location"]').value;
+    const citizenData = {
+    citizenId: localStorage.getItem("userId"),
+
+    name,
+    phone,
+    incident,
+    role,
+    severity,
+    unconscious,
+    numberInjured,
+    victimTypes,
+    immediateDanger,
+    locationInput,
+
+    shareDetails,
+
+    qrMedicalReport
+};
+    try {
+      console.log("Logged in user:", localStorage.getItem("userId"));
+        const response = await fetch('http://localhost:5000/api/emergencies', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(citizenData)
+        });
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        alert("✅ Emergency reported successfully!");
+        console.log(data);
+    } catch (err) {
+        alert("❌ Failed to send report");
+        console.error(err);
+    }
+});
+const scanBtn = document.getElementById("scanQrBtn");
+
+scanBtn.addEventListener("click", () => {
+
+    console.log("Scan button clicked");
+
+    document.getElementById("reader").style.display = "block";
+
+    const html5QrCode = new Html5Qrcode("reader");
+
+    html5QrCode.start(
+        { facingMode: "environment" },
+        {
+            fps: 10,
+            qrbox: 250
+        },
+        (decodedText) => {
+
+            console.log("Decoded:", decodedText);
+
+            html5QrCode.stop().then(() => {
+                console.log("Scanner stopped");
+
+                document.getElementById("reader").style.display = "none";
+                document.getElementById("scanResult").style.display = "block";
+
+                const link = document.getElementById("qrLink");
+                link.href = decodedText;
+                link.textContent = decodedText;
+
+                document.getElementById("openProfileBtn").onclick = () => {
+                    window.open(decodedText, "_blank");
+                };
+            });
+
+        },
+        (errorMessage) => {
+            // Ignore scan failures while searching
+        }
+    ).catch(err => {
+        console.error("Start failed:", err);
+    });
+
+});
+</script>
 
 </body>
 </html>

@@ -5,66 +5,130 @@
 <title>Emergency Guidance</title>
 
 <style>
+/* ================= RESET & VARIABLES ================= */
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+
+:root {
+  --brand-dark: #06402B;
+  --brand-primary: #059669;
+  --bg-start: #06402B;
+  --bg-end: #4d8f73;
+  --error-red: #ef4444;
+  --glass-white: rgba(255, 255, 255, 0.95);
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f8f5;
-  margin: 0;
-  padding: 20px;
+  background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  color: var(--brand-dark);
+  min-height: 100vh;
+  padding: 30px 20px;
 }
 
 .container {
-  max-width: 900px;
+  max-width: 800px;
   margin: auto;
 }
 
+/* ================= TYPOGRAPHY ================= */
 h1 {
   text-align: center;
-  color: #1e8449;
-  margin-bottom: 10px;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 28px;
+  margin-bottom: 8px;
 }
 
 .subtitle {
   text-align: center;
-  color: #555;
-  margin-bottom: 30px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 40px;
+  font-size: 15px;
+  font-weight: 400;
 }
 
+/* ================= CARD STYLING ================= */
 .card {
-  background: #ffffff;
-  padding: 20px;
+  background: var(--glass-white);
+  padding: 25px;
   margin-bottom: 20px;
-  border-left: 6px solid #2ecc71;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  border-left: 8px solid var(--brand-primary);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
 }
 
 .card h2 {
   margin-top: 0;
-  color: #145a32;
+  color: var(--brand-dark);
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
 }
 
 .card ul {
-  padding-left: 20px;
+  padding-left: 5px;
+  list-style-type: none; /* Cleaner look */
 }
 
 .card li {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   line-height: 1.5;
+  font-size: 14px;
+  color: #334155;
+  position: relative;
+  padding-left: 25px;
 }
 
+/* Custom checkmark/bullet */
+.card li::before {
+  content: "•";
+  color: var(--brand-primary);
+  font-weight: bold;
+  display: inline-block; 
+  width: 1em;
+  margin-left: -1em;
+  position: absolute;
+  left: 10px;
+  font-size: 20px;
+}
+
+/* ================= WARNING CARD ================= */
 .warning {
-  border-left-color: #e74c3c;
+  border-left-color: var(--error-red);
+  background: #fff; /* Solid white for emphasis */
 }
 
 .warning h2 {
-  color: #c0392b;
+  color: var(--error-red);
 }
 
+.warning li::before {
+  content: "✕";
+  color: var(--error-red);
+  font-size: 14px;
+  top: 2px;
+}
+
+/* ================= FOOTER ================= */
 .footer-note {
   text-align: center;
-  margin-top: 30px;
-  color: #666;
-  font-size: 14px;
+  margin-top: 40px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-style: italic;
+  padding: 0 10px;
+}
+
+/* Back button feel (Optional visual logic) */
+.card strong {
+  color: var(--error-red);
+  font-weight: 700;
 }
 </style>
 </head>

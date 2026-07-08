@@ -1,13 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MindMates - Emergency Response</title>
+<title>MindMates – Emergency Response</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --brand-dark: #06402B;
+    --brand-primary: #059669;
+    --brand-hover: #047857;
+    --white: #ffffff;
+    --text-body: #374151;
+
+    --shadow-soft: 0 25px 50px rgba(0, 0, 0, 0.25);
+    --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    --bg-start: #06402B;
+    --bg-end: #4d8f73;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -16,10 +31,11 @@
 }
 
 body {
-    background-color: #f0fdf7;
-    color: #1f2937;
-    text-align: center;
-    scroll-behavior: smooth;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    color: var(--text-body);
+    display: flex;
+    flex-direction: column;
 }
 
 /* ================= NAVBAR ================= */
@@ -27,249 +43,222 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 50px;
-    background-color: #fff;
-    border-bottom: 1px solid #f3f4f6;
+    padding: 1.25rem 4rem;
+    backdrop-filter: blur(5px);
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
 .logo {
-    font-weight: 700;
-    font-size: 1.2rem;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.6rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
 }
 
-.nav-buttons .btn-outline {
+/* LOGO IMAGE SIZING */
+.logo-img {
+    height: 100px;
+    width: auto;
+}
+
+.hero-logo {
+    height: 100px;
+    width: auto;
+}
+
+/* Buttons */
+.btn-outline {
+    padding: 0.6rem 1.7rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 50px;
+    border: 2px solid white;
     background: transparent;
-    border: 1px solid #e5e7eb;
-    padding: 8px 18px;
-    border-radius: 20px;
+    color: white;
     cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: #374151;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--brand-dark);
 }
 
 /* ================= HERO ================= */
 .hero {
-    min-height: 100vh; /* 👈 KEY FIX */
-    padding: 100px 20px 60px;
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.logo-large {
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    display: inline-flex;
-    gap: 10px;
-}
-
-.hero h1 {
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin-bottom: 15px;
-}
-
-.subtitle {
-    color: #6b7280;
-    margin-bottom: 35px;
-    font-size: 1.05rem;
-    max-width: 600px;
-    margin-inline: auto;
-}
-
-.btn-primary {
-    background-color: #10b981;
-    color: white;
-    border: none;
-    padding: 12px 28px;
-    border-radius: 25px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-/* ================= ABOUT SECTION ================= */
-.about-container {
-    padding: 120px 20px 60px; /* 👈 pushed down */
-}
-
-/* Scroll offset for sticky navbar */
-#about-us {
-    scroll-margin-top: 120px;
-}
-
-.section-title {
-    font-size: 2.1rem;
-    font-weight: 700;
-    margin-bottom: 50px;
-}
-
-/* Fade animation */
-.fade-in {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s ease-out;
-}
-
-.fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Cards */
-.features {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    max-width: 1200px;
-    margin: 0 auto;
-    flex-wrap: wrap;
-}
-
-.card {
-    background: white;
-    padding: 32px;
-    border-radius: 12px;
-    width: 320px;
-    text-align: left;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-}
-
-.icon-circle {
-    background-color: #ecfdf5;
-    color: #10b981;
-    width: 46px;
-    height: 46px;
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    margin-bottom: 20px;
 }
 
-/* ================= CTA ================= */
-.cta-section {
-    padding: 80px 20px;
-    background-color: #d1fae5;
+.hero-scene {
+    width: 900px;
+    max-width: 95%;
+    height: 520px;
+    perspective: 2000px;
 }
 
-.cta-section h2 {
-    font-size: 2rem;
-    margin-bottom: 15px;
+.hero-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
 }
 
-.cta-section p {
-    color: #4b5563;
+.hero-scene.flip .hero-card {
+    transform: rotateY(180deg);
 }
 
-/* ================= FOOTER ================= */
+.hero-face {
+    position: absolute;
+    inset: 0;
+    padding: 3rem;
+    border-radius: 1.5rem;
+    background: white;
+    box-shadow: var(--shadow-soft);
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-front {
+    text-align: center;
+}
+
+.hero-front h1 {
+    font-size: 3rem;
+    color: var(--brand-dark);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+}
+
+.btn-primary {
+    background: var(--brand-primary);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 1.1rem 3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: var(--brand-hover);
+}
+
+/* BACK */
+.hero-back {
+    transform: rotateY(180deg);
+    background: #f0fdf4;
+}
+
+.about-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    color: var(--brand-dark);
+}
+
+.about-boxes {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.about-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+}
+
+/* FOOTER */
 footer {
-    padding: 40px 20px;
-    color: #9ca3af;
-    font-size: 0.85rem;
-}
-
-/* ================= MOBILE ================= */
-@media (max-width: 768px) {
-    .features {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .hero h1 {
-        font-size: 2.2rem;
-    }
+    text-align: center;
+    padding: 1.5rem;
+    color: white;
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar">
     <div class="logo">
-        <span style="color:#10b981;font-size:1.5rem;">💚</span> MindMates
+        <img src="logo.png" alt="MindMates Logo" class="logo-img">
+        <span>GoldMinute</span>
     </div>
-    <div class="nav-buttons">
-        <a href="#about-us"><button class="btn-outline">About Us</button></a>
-    </div>
+    <button class="btn-outline" onclick="flipHero()">About Us</button>
 </nav>
 
-<!-- HERO -->
-<header class="hero">
-    <div class="logo-large">
-        <span style="color:#10b981;font-size:2rem;">💚</span> MindMates
-    </div>
-    <h1>Thinking faster when seconds matter</h1>
-    <p class="subtitle">
-        Connect emergency responders, hospitals, and citizens in real-time
-        for faster, coordinated medical response.
-    </p>
-    <button class="btn-primary" onclick="reportEmergency()">Report Emergency</button>
-</header>
+<section class="hero">
+    <div class="hero-scene" id="heroScene">
+        <div class="hero-card">
 
-<!-- ABOUT US -->
-<section class="about-container">
-    <h2 id="about-us" class="section-title fade-in">About Us</h2>
+            <!-- FRONT -->
+            <div class="hero-face hero-front">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <img src="logo.png" alt="MindMates Logo" class="hero-logo">
+                </div>
 
-    <div class="features fade-in">
-        <div class="card">
-            <div class="icon-circle">🎯</div>
-            <h3>Our Mission</h3>
-            <p>Enable faster emergency medical response using smart coordination.</p>
-        </div>
+                <h1>Thinking Faster When Seconds Matter</h1>
+                <p class="subtitle">
+                    Connect emergency responders, hospitals, and citizens in real-time
+                    for faster coordinated medical response.
+                </p>
+                <button class="btn-primary" onclick="reportEmergency()">Report Emergency</button>
+            </div>
 
-        <div class="card">
-            <div class="icon-circle">⚡</div>
-            <h3>What We Do</h3>
-            <p>Instant reporting, ambulance tracking, and hospital alerts.</p>
-        </div>
+            <!-- BACK -->
+            <div class="hero-face hero-back">
+                <h2 class="about-title">About Us</h2>
+                <div class="about-boxes">
+                    <div class="about-card">
+                        <h3>🎯 Our Mission</h3>
+                        <p>Enable faster emergency medical response using smart coordination.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>⚡ What We Do</h3>
+                        <p>Instant reporting, ambulance tracking, and hospital alerts.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>💚 GoldMinute</h3>
+                        <p>Because every second matters — technology saves lives.</p>
+                    </div>
+                </div>
 
-        <div class="card">
-            <div class="icon-circle">💚</div>
-            <h3>Why MindMates</h3>
-            <p>Because every second matters — technology saves lives.</p>
+                <br>
+                <button class="btn-outline" onclick="flipHero()" style="color:#059669;border-color:#059669;">← Back</button>
+            </div>
+
         </div>
     </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-section fade-in">
-    <h2>Start Your Wellbeing Journey Today</h2>
-    <p>You’re not alone — help is just one click away.</p>
-</section>
-
-<!-- FOOTER -->
-<footer class="fade-in">
-    © 2026 MindMates. Saving lives, one second at a time.
+<footer>
+© 2026 MindMates | Saving lives one second at a time
 </footer>
 
 <script>
+function flipHero() {
+    document.getElementById("heroScene").classList.toggle("flip");
+}
 
 function reportEmergency() {
     window.location.href = "login.html";
 }
-
-
-/* Fade-in on scroll */
-const faders = document.querySelectorAll('.fade-in');
-
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.2 });
-
-faders.forEach(el => observer.observe(el));
 </script>
 
 </body>

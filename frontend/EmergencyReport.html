@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Report | MindMates</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h1{
+    color:#06402B;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#059669;
+    margin-bottom:15px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #eee;
+    padding:10px 0;
+}
+
+.label{
+    font-weight:600;
+    color:#555;
+}
+
+.value{
+    font-weight:500;
+    color:#111;
+}
+
+.button{
+    display:inline-block;
+    padding:12px 20px;
+    background:#059669;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+.button:hover{
+    background:#047857;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Emergency Report</h1>
+
+<div id="report">
+
+Loading...
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Patient Medical Profile</h2>
+
+<a id="medicalLink" class="button" target="_blank">
+Open Medical Profile
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const emergencyId = params.get("id");
+
+async function loadReport(){
+
+    try{
+
+        const res = await fetch(
+            `http://localhost:5000/api/emergencies/${emergencyId}`
+        );
+
+        const emergency = await res.json();
+
+        document.getElementById("report").innerHTML = `
+
+        <div class="row">
+            <span class="label">Incident</span>
+            <span class="value">${emergency.incident}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Severity</span>
+            <span class="value">${emergency.severity}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Patient</span>
+            <span class="value">${emergency.name}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Phone</span>
+            <span class="value">${emergency.phone}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Location</span>
+            <span class="value">${emergency.locationInput}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Unconscious</span>
+            <span class="value">${emergency.unconscious}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">No. of Injured</span>
+            <span class="value">${emergency.numberInjured}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Victim Type</span>
+            <span class="value">
+                ${emergency.victimTypes.join(", ")}
+            </span>
+        </div>
+
+        <div class="row">
+            <span class="label">Immediate Danger</span>
+            <span class="value">
+                ${emergency.immediateDanger.join(", ")}
+            </span>
+        </div>
+
+        <div class="row">
+            <span class="label">Assigned Hospital</span>
+            <span class="value">
+                ${
+                    emergency.assignedHospital
+                    ? emergency.assignedHospital.hospitalName
+                    : "Not Assigned"
+                }
+            </span>
+        </div>
+
+        <div class="row">
+            <span class="label">Assigned Ambulance</span>
+            <span class="value">
+                ${
+                    emergency.assignedAmbulance
+                    ? emergency.assignedAmbulance.driverName
+                    : "Not Assigned"
+                }
+            </span>
+        </div>
+
+        `;
+
+        const medicalBtn = document.getElementById("medicalLink");
+
+        if(emergency.qrMedicalReport){
+
+            medicalBtn.href = emergency.qrMedicalReport;
+
+        }else{
+
+            medicalBtn.innerHTML="No Medical Profile Available";
+            medicalBtn.style.pointerEvents="none";
+            medicalBtn.style.background="#999";
+
+        }
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        document.getElementById("report").innerHTML =
+        "<h2>Unable to load emergency report.</h2>";
+
+    }
+
+}
+
+loadReport();
+
+</script>
+
+</body>
+</html>
